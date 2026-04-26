@@ -1,0 +1,55 @@
+#%RAML 1.0 Overlay
+title: "mulemart-inventory-process-api (Español)"
+extends: mulemart-inventory-process-api.raml
+
+documentation:
+  - title: "Descripción General"
+    content: |
+      Esta plataforma de integración de inventario de MuleMart unifica y moderniza la gestión de inventario para una empresa minorista multinacional.
+
+# Traducciones de anotaciones
+annotationTypes:
+  author:
+    description: "El autor del endpoint."
+  deprecated:
+    description: "Indica si el endpoint está obsoleto."
+
+/inventory:
+  description: "Gestiona registros de inventario en almacenes, regiones y Salesforce."
+
+  get:
+    description: "Recupera todos los artículos de inventario con filtros opcionales."
+
+  post:
+    description: "Crea un nuevo artículo de inventario."
+
+  /bulk:
+    post:
+      description: "Procesa actualizaciones masivas de inventario (CSV → Batch Job)."
+
+  /sync:
+    post:
+      description: "Inicia la sincronización completa del inventario entre sistemas."
+
+  /{itmId}:
+    description: "Operaciones para un artículo de inventario específico."
+
+    get:
+      description: "Recupera un artículo de inventario usando su ID."
+
+    put:
+      description: "Actualiza completamente un artículo de inventario."
+
+    patch:
+      description: "Actualiza parcialmente un artículo de inventario."
+
+    delete:
+      description: "Desactiva un artículo de inventario (eliminación lógica)."
+
+    /summary:
+      get:
+        description: "Recupera el resumen de un artículo de inventario."
+
+/health:
+  description: "Verificación de salud del sistema para conectividad con BD y Salesforce."
+

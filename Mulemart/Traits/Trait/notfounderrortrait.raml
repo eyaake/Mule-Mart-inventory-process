@@ -1,0 +1,12 @@
+#%RAML 1.0 Trait
+responses:
+  404:
+    description: The requested resource was not found.
+    body:
+      application/json:
+        example:
+          {
+            "code": 404,
+            "message": "Item not found",
+            "details": "No inventory record exists for the provided itmId."
+          }

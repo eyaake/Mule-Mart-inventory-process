@@ -1,0 +1,12 @@
+#%RAML 1.0 Trait
+responses:
+  400:
+    description: The request contains invalid or missing fields.
+    body:
+      application/json:
+        example:
+          {
+            "code": 400,
+            "message": "Validation error",
+            "details": "One or more required fields are missing or invalid."
+          }

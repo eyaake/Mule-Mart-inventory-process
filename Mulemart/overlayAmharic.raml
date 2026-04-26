@@ -1,0 +1,53 @@
+#%RAML 1.0 Overlay
+title: "mulemart-inventory-process-api (አማርኛ)"
+extends: mulemart-inventory-process-api.raml
+
+documentation:
+  - title: "አጠቃላይ መግለጫ"
+    content: |
+      ይህ የMuleMart የኢንቨንቶሪ የመቀነባበሪያ መድረክ ለብዙ ክልሎች የሚሰራ የንግድ ድርጅት የኢንቨንቶሪ አስተዳደርን ለማዘመንና ለማቀናበር የተዘጋጀ የAPI-led መፍትሄ ነው።
+
+annotationTypes:
+  author:
+    description: "የAPI እርምጃውን የጻፈው ደራሲ።"
+  deprecated:
+    description: "ይህ እርምጃ እንደተተወ ያሳያል።"
+
+/inventory:
+  description: "የኢንቨንቶሪ መዝገቦችን በመጋዘን፣ በክልል እና በSalesforce መስመሮች ላይ ያቀናብራል።"
+
+  get:
+    description: "የኢንቨንቶሪ ዝርዝሮችን በማጣሪያ እና በገፅ መለያየት ይመልሳል።"
+
+  post:
+    description: "አዲስ የኢንቨንቶሪ እቃ ይፍጠራል።"
+
+  /bulk:
+    post:
+      description: "ብዙ የኢንቨንቶሪ ዝርዝሮችን በአንድ ጊዜ ለማዘመን (CSV → Batch Job) ይሰራል።"
+
+  /sync:
+    post:
+      description: "በሁሉም ስርዓቶች መካከል የኢንቨንቶሪ ሙሉ ማስማማት ይጀምራል።"
+
+  /{itmId}:
+    description: "ለተወሰነ የኢንቨንቶሪ እቃ የሚፈጸሙ እርምጃዎች።"
+
+    get:
+      description: "የተወሰነውን የኢንቨንቶሪ እቃ በID ይመልሳል።"
+
+    put:
+      description: "የኢንቨንቶሪ እቃውን ሙሉ በሙሉ ይዘምናል።"
+
+    patch:
+      description: "የኢንቨንቶሪ እቃውን በከፊል ይዘምናል።"
+
+    delete:
+      description: "የኢንቨንቶሪ እቃውን እንደተተወ (inactive) ይምረጣል።"
+
+    /summary:
+      get:
+        description: "የኢንቨንቶሪ እቃውን አጠቃላይ ማጠቃለያ ይመልሳል።"
+
+/health:
+  description: "የDB እና Salesforce ግንኙነት የስርዓት ጤና ሁኔታ ማረጋገጫ።"

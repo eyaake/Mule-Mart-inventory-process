@@ -1,0 +1,177 @@
+#%RAML 1.0
+title: mulemart-inventory-process-api
+version: 1.0.0
+protocols: [HTTP, HTTPS]
+mediaType: [application/json]
+description: This MuleMart Global Inventory Integration Platform is a MuleSoft API‑led solution designed to unify and modernize inventory management for a multinational retail enterprise operating across multiple regions/states.
+
+documentation:
+  - !include documentation.raml
+
+uses:
+  lib: Library/library.raml
+
+annotationTypes:
+  author:
+    type: string
+    description: The author of the API endpoint.
+  deprecated:
+    type: boolean
+    description: Indicates whether the API endpoint is deprecated.
+
+/inventory:
+  (author): "Aklilu"
+  (deprecated): false
+  description: Manage inventory records across warehouse, regional, and Salesforce systems.
+  securedBy:
+    - lib.basicSecurityScheme
+
+  get:
+    description: Retrieve all inventory items with optional filtering and pagination.
+    queryParameters:
+      status?: string
+      region?: string
+      page?: integer
+      size?: integer
+    responses:
+      200:
+        body:
+          application/json:
+            type: lib.InventoryItem[]
+            example: !include Examples/Inventory/get-inventory-response.raml
+    is:
+      - lib.servererrortrait
+      - lib.notfounderrortrait
+
+  post:
+    description: Create a new inventory item.
+    body:
+      application/json:
+        type: lib.InventoryItem
+        example: !include Examples/Inventory/post-item-request.raml
+    responses:
+      201:
+        body:
+          application/json:
+            example: !include Examples/Inventory/post-inventory-response.raml
+      409:
+        body:
+          application/json:
+            example: !include Examples/Errors/duplicate-item-response.raml
+    is:
+      - lib.servererrortrait
+
+  /bulk:
+    (author): "Aklilu"
+    (deprecated): false
+    post:
+      description: Process bulk inventory updates (CSV → Batch Job).
+      body:
+        application/json:
+          example: !include  Examples/Inventory/bulk-request-example.raml
+      responses:
+        202:
+          body:
+            application/json:
+              type: lib.SyncResponse
+              example: !include Examples/Inventory/bulk-response-example.raml
+      is:
+        - lib.servererrortrait
+
+  /sync:
+    (author): "Aklilu"
+    (deprecated): false
+    post:
+      description: Trigger full inventory synchronization across systems.
+      responses:
+        202:
+          body:
+            application/json:
+              type: lib.SyncResponse
+              example: !include Examples/Inventory/sync-response-example.raml
+      is:
+        - lib.servererrortrait
+
+  /{itmId}:
+    (author): "Aklilu"
+    (deprecated): false
+    description: Operations for a specific inventory item.
+
+    get:
+      description: Retrieve a single inventory item using itmId.
+      responses:
+        200:
+          body:
+            application/json:
+              type: lib.InventoryItem
+              example: !include Examples/Inventory/get-item-response.raml
+      is:
+        - lib.servererrortrait
+        - lib.notfounderrortrait
+
+    put:
+      description: Fully update an inventory item.
+      body:
+        application/json:
+          example: !include Examples/Inventory/put-item-request.raml
+      responses:
+        200:
+          body:
+            application/json:
+              example: !include Examples/Inventory/put-item-response.raml
+      is:
+        - lib.servererrortrait
+        - lib.notfounderrortrait
+
+    patch:
+      description: Partially update an inventory item.
+      body:
+        application/json:
+          example: !include Examples/Inventory/patch-item-request.raml
+      responses:
+        200:
+          body:
+            application/json:
+              example: !include Examples/Inventory/patch-item-response.raml
+      is:
+        - lib.servererrortrait
+        - lib.notfounderrortrait
+
+    delete:
+      description: Soft delete an inventory item (mark inactive).
+      responses:
+        200:
+          body:
+            application/json:
+              example: !include Examples/Inventory/delete-item-response.raml
+      is:
+        - lib.servererrortrait
+        - lib.notfounderrortrait
+
+    /summary:
+      (author): "Aklilu"
+      (deprecated): false
+      get:
+        description: Retrieve summary for a specific inventory item.
+        responses:
+          200:
+            body:
+              application/json:
+                type: lib.InventorySummary
+                example: !include Examples/Inventory/summary-response.raml
+        is:
+          - lib.servererrortrait
+          - lib.notfounderrortrait
+
+/health:
+  (author): "Aklilu"
+  (deprecated): false
+  description: System health check for DB and Salesforce connectivity.
+  get:
+    responses:
+      200:
+        body:
+          application/json:
+            example: !include Examples/Health/health-response-example.raml
+    is:
+      - lib.servererrortrait

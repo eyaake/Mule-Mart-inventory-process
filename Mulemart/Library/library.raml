@@ -1,0 +1,21 @@
+#%RAML 1.0 Library
+
+annotationTypes:
+  author:
+    type: string
+  deprecated:
+    type: boolean
+
+traits:
+  servererrortrait: !include ../Traits/Trait/servererrortrait.raml
+  notfounderrortrait: !include ../Traits/Trait/notfounderrortrait.raml
+  validationerrortrait: !include ../Traits/Trait/validationerrortrait.raml
+
+types:
+  InventoryItem: !include ../DataTypes/InventoryItem.raml
+  InventorySummary: !include ../DataTypes/InventorySummary.raml
+  SyncResponse: !include ../DataTypes/SyncResponse.raml
+  ErrorResponse: !include ../DataTypes/ErrorResponse.raml
+
+securitySchemes:
+  basicSecurityScheme: !include ../Security/basicSecurityScheme.raml

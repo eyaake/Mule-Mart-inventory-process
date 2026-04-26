@@ -1,0 +1,12 @@
+#%RAML 1.0 Trait
+responses:
+  500:
+    description: Internal server error occurred.
+    body:
+      application/json:
+        example:
+          {
+            "code": 500,
+            "message": "Internal server error",
+            "details": "An unexpected error occurred in the system."
+          }

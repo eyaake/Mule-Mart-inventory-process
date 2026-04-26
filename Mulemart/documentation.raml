@@ -1,0 +1,51 @@
+#%RAML 1.0 DocumentationItem
+title: MuleMart Inventory Process API
+content: |
+      The MuleMart Inventory Process API is a core component of the MuleMart Global Inventory Integration Platform. It provides a unified, API‑led interface for managing inventory across multiple systems, including warehouse databases, regional stock systems, and Salesforce. This API ensures accurate, synchronized, and real‑time visibility of inventory across all business units and regions.
+      
+
+      ### Key Functionalities
+
+      #### Inventory Retrieval
+      - **Fetch All Inventory Items:** Retrieve a complete list of inventory records with optional filters such as region, status, and pagination.
+      - **Retrieve Single Item:** Access detailed information for a specific inventory item using its unique `itmId`.
+
+      #### Inventory Management
+      - **Create Inventory Records:** Add new inventory items into the system with warehouse and regional stock details.
+      - **Full Update (PUT):** Replace an entire inventory record with updated values.
+      - **Partial Update (PATCH):** Modify only specific fields of an inventory item without affecting the rest.
+      - **Soft Delete:** Mark an item as inactive while retaining its historical data.
+
+      #### Bulk Operations
+      - **Bulk Inventory Processing:** Submit large batches of inventory updates (e.g., CSV‑based batch jobs) for asynchronous processing.
+      - **Bulk Sync Response:** Receive a summary of how many items were processed successfully.
+
+      #### Synchronization
+      - **Full System Sync:** Trigger a complete synchronization across warehouse, regional, and Salesforce systems to ensure data consistency.
+      - **Sync Status Reporting:** Receive confirmation and processing counts for sync operations.
+
+      #### Inventory Summary
+      - **Item Summary View:** Retrieve a lightweight summary of an item, including total inventory and health status, without fetching the full record.
+
+      ### Common Components
+
+      #### Authentication and Authorization
+      Secure access is enforced using a **Basic Authentication** scheme defined in the shared library. Only authorized systems and users can interact with the API.
+
+      #### Data Formats
+      All requests and responses use standardized **JSON** payloads for consistency and interoperability across systems.
+
+      #### Error Handling
+      The API uses reusable traits to standardize error responses:
+      - **Server Error Trait:** Handles unexpected system failures.
+      - **Not Found Trait:** Returns structured 404 responses when items do not exist.
+      - **Duplicate Item Handling:** Prevents creation of inventory records with existing `itemId` values.
+
+      #### Rate Limiting and Performance
+      The API is designed for high‑volume operations, including bulk updates and synchronization tasks. Rate limiting and throttling can be applied at the API gateway level to ensure stability.
+
+      ### Example Use Case
+      A regional warehouse system updates stock levels after receiving new shipments. It sends a batch of inventory updates to the MuleMart Inventory Process API. The API processes the batch, updates the warehouse and regional stock values, and triggers a synchronization to Salesforce so that sales teams have real‑time visibility into available inventory.
+
+      ### Conclusion
+      The MuleMart Inventory Process API provides a unified, scalable, and reliable interface for managing inventory across multiple systems. By centralizing inventory operations, it enhances data accuracy, improves operational efficiency, and supports real‑time decision‑making across the enterprise.
